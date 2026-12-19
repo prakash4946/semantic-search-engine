@@ -1,0 +1,66 @@
+{
+  "data": "synthetic corpus (seeded); relevance by construction rule, not human labels",
+  "n_documents": 120,
+  "n_queries": 24,
+  "k": 10,
+  "alpha_tfidf_weight": 0.6,
+  "hashing_dim": 256,
+  "systems": {
+    "tfidf": {
+      "ndcg@10": 0.9171,
+      "mrr": 1.0,
+      "recall@10": 0.5
+    },
+    "hashing": {
+      "ndcg@10": 0.8708,
+      "mrr": 1.0,
+      "recall@10": 0.4792
+    },
+    "hybrid": {
+      "ndcg@10": 0.9183,
+      "mrr": 1.0,
+      "recall@10": 0.5
+    },
+    "hybrid+rerank": {
+      "ndcg@10": 0.9218,
+      "mrr": 1.0,
+      "recall@10": 0.5
+    }
+  },
+  "example_query": {
+    "text": "join transaction normalization",
+    "topic": "databases",
+    "top5": [
+      {
+        "doc_id": "databases-01",
+        "topic": "databases",
+        "score": 0.7499,
+        "grade": 1
+      },
+      {
+        "doc_id": "databases-10",
+        "topic": "databases",
+        "score": 0.7082,
+        "grade": 2
+      },
+      {
+        "doc_id": "databases-17",
+        "topic": "databases",
+        "score": 0.7001,
+        "grade": 2
+      },
+      {
+        "doc_id": "databases-15",
+        "topic": "databases",
+        "score": 0.6779,
+        "grade": 1
+      },
+      {
+        "doc_id": "databases-11",
+        "topic": "databases",
+        "score": 0.6704,
+        "grade": 2
+      }
+    ]
+  }
+}
