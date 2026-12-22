@@ -61,5 +61,39 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(reciprocal_rank(["c"], judgements), 0.0)
 
 
+
+
+class TestSecurityHardening(unittest.TestCase):
+    def test_empty_corpus_clean_error(self):
+        with self.assertRaises(ValueError):
+            HybridSearcher([])
+
+    def test_dim_mode_k_pool_validation(self):
+        for bad in [0, -1, 8193, 1.5, True]:
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                HashingEmbedder(bad)
+            with self.assertRaises(ValueError, msg=repr(bad)):
+                HybridSearcher(DOCS, dim=bad)
+        searcher = HybridSearcher(DOCS)
+        with self.assertRaises(ValueError):
+            searcher.search("index", mode="bogus")
+        for bad_k in [0, -1, 1001, 1.5, True]:
+            with self.assertRaises(ValueError, msg=repr(bad_k)):
+                searcher.search("index", k=bad_k)
+            with self.assertRaises(ValueError, msg=repr(bad_k)):
+                searcher.search_reranked("index", k=2, pool=bad_k)
+        with self.assertRaises(ValueError):
+            searcher.search_reranked("index", k=5, pool=2)
+
+    def test_ingestion_and_query_caps(self):
+        big = Document("big", "t", "x" * 200_001, "topic")
+        with self.assertRaises(ValueError):
+            HybridSearcher([big])
+        with self.assertRaises(ValueError):
+            HybridSearcher(DOCS).search("x" * 10_001)
+        with self.assertRaises(ValueError):
+            HybridSearcher(DOCS, alpha=float("nan"))
+
+
 if __name__ == "__main__":
     unittest.main()
